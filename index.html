@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Chennai House Price Prediction</title>
+
+    <style>
+
+        body{
+            font-family: Arial;
+            background: #f2f2f2;
+            text-align: center;
+            padding: 50px;
+        }
+
+        .container{
+            background: white;
+            width: 450px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px gray;
+        }
+
+        input, select{
+            width: 90%;
+            padding: 10px;
+            margin: 10px;
+        }
+
+        button{
+            padding: 10px 20px;
+            background: green;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        h1{
+            color: #333;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Chennai House Price Prediction</h1>
+
+<form action="/predict" method="post">
+
+    <input
+        type="number"
+        name="area"
+        placeholder="Area in sqft"
+        required
+    >
+
+    <input
+        type="number"
+        name="bhk"
+        placeholder="BHK"
+        required
+    >
+
+    <input
+        type="number"
+        name="bathroom"
+        placeholder="Bathrooms"
+        required
+    >
+
+    <input
+        type="number"
+        name="age"
+        placeholder="Property Age"
+        required
+    >
+
+    <select name="location" required>
+
+        <option value="">Select Location</option>
+
+        {% for location in locations %}
+
+        <option value="{{ location }}">
+            {{ location }}
+        </option>
+
+        {% endfor %}
+
+    </select>
+
+    <select name="status" required>
+
+        <option value="">Select Status</option>
+
+        {% for status in statuses %}
+
+        <option value="{{ status }}">
+            {{ status }}
+        </option>
+
+        {% endfor %}
+
+    </select>
+
+    <select name="builder" required>
+
+        <option value="">Select Builder</option>
+
+        {% for builder in builders %}
+
+        <option value="{{ builder }}">
+            {{ builder }}
+        </option>
+
+        {% endfor %}
+
+    </select>
+
+    <button type="submit">
+        Predict Price
+    </button>
+
+</form>
+
+<h2>{{ prediction_text }}</h2>
+
+</div>
+
+</body>
+
+</html>
